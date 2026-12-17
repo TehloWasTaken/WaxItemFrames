@@ -1,43 +1,26 @@
-> **This is an unofficial fork.** It continues [Wax Item Frames](https://modrinth.com/mod/wax-item-frames) by [lamaprogramer](https://modrinth.com/user/lamaprogramer), which currently stops at Minecraft 1.21.6. The idea, the original code and the icon are all theirs. I only keep the mod working on newer versions. Please report problems with this fork [here](https://github.com/TehloWasTaken/WaxItemFrames/issues), not to the original author.
+<div align="center">
+  <img src="https://img.shields.io/badge/Mod_Loader-Fabric-black?style=for-the-badge&labelColor=black&color=%231bd96a" title="Mod Loader" alt="Mod Loader: Fabric">
+  <img src="https://img.shields.io/badge/Game_Versions-26.1_--_26.4-black?style=for-the-badge&labelColor=black&color=%231bd96a" title="Game Versions" alt="Game Versions: 26.1 - 26.4">
+</div>
 
-# Wax Item Frames Continued
+<div align="center">
+  <h1>⚠️ This is an unofficial fork ⚠️</h1>
+  <h3>All credit for this mod goes to the original creator, <a href="https://modrinth.com/user/lamaprogramer">lamaprogramer</a>.</h3>
+  <p>The original stops at Minecraft 1.21.6. This fork only keeps it working on newer versions.<br>Please report issues with the button below, <b>not</b> to the original creator.</p>
+  <a href="https://modrinth.com/mod/wax-item-frames"><img src="https://img.shields.io/badge/Original_Mod-Wax_Item_Frames-black?style=for-the-badge&labelColor=black&color=%23ff9800" alt="Original mod: Wax Item Frames"></a>
+  <a href="https://github.com/TehloWasTaken/WaxItemFrames/issues"><img src="https://img.shields.io/badge/Fork_Issues-Report_Here-black?style=for-the-badge&labelColor=black&color=%23ff9800" alt="Report issues with this fork"></a>
+</div>
 
-Protect item frames by waxing them, just like signs. The item in a waxed frame can't be rotated or knocked out until you unwax it.
+<div align="center">
+  <h1>Description</h1>
+</div>
 
-## Features
+This mod lets you protect your item frames by making them waxable. Waxing an item frame will make its item completely fixed. You won't be able to remove it or rotate it until you unwax it.
 
-- **Wax a frame:** sneak + right-click it with honeycomb. This uses one honeycomb.
-- **Unwax a frame:** sneak + right-click it with any axe. This costs one durability.
+<div align="center">
+  <h1>Features</h1>
+</div>
 
-A waxed frame still drops when the block behind it is removed, unless you change the setting below.
+- Wax item frames by sneak + right-click with honeycomb.
 
-## Requirements
-
-- Minecraft Java Edition 26.1 to 26.4, one file for all of them
-- Fabric Loader 0.19.0 or newer, and [Fabric API](https://modrinth.com/mod/fabric-api)
-- Only the server needs the mod. It also works in singleplayer.
-
-## Settings
-
-Change this in `config/wax-item-frames.json`, then restart:
-
-| Setting | Default | What it does |
-|---|---|---|
-| `fix_item_frame_when_waxed` | `false` | Keeps waxed frames in place when the block behind them is removed |
-
-## Switching from the original
-
-Remove the original jar and add this one. Don't install both: they use the same mod ID. Your settings and waxed frames are kept.
-
-## Changes from the original
-
-- Works on Minecraft 26.1 to 26.4
-- Axes now break when they run out of durability from unwaxing
-- A damaged or empty config file falls back to the defaults
-
-## Credits
-
-- **Original mod, code and icon:** lamaprogramer / Iamaprogrammer ([Modrinth](https://modrinth.com/mod/wax-item-frames), [GitHub](https://github.com/lamaprogramer/WaxItemFrames))
-- **Fork maintainer:** TehloWasTaken ([GitHub](https://github.com/TehloWasTaken/WaxItemFrames))
-
-Released under the MIT License, the same as the original.
+- Unwax item frames by sneak + right-click with an axe.
