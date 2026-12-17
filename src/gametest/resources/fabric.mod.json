@@ -1,0 +1,12 @@
+{
+	"schemaVersion": 1,
+	"id": "wax-item-frames-gametest",
+	"version": "1.0.0",
+	"name": "Wax Item Frames Game Tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"net.iamaprogrammer.test.WaxItemFramesGameTest"
+		]
+	}
+}

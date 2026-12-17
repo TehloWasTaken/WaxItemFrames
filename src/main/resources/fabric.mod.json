@@ -2,14 +2,16 @@
 	"schemaVersion": 1,
 	"id": "wax-item-frames",
 	"version": "${version}",
-	"name": "Wax Item Frames",
-	"description": "Lets you wax item frames to prevent interactions!",
+	"name": "Wax Item Frames Continued",
+	"description": "Lets you wax item frames to prevent interactions! An unofficial continuation of Wax Item Frames by Iamaprogrammer.",
 	"authors": [
-		"Iamaprogrammer"
+		"Iamaprogrammer (original author)",
+		"TehloWasTaken (fork maintainer)"
 	],
 	"contact": {
-		"homepage": "https://github.com/lamaprogramer/WaxItemFrames",
-		"sources": "https://github.com/lamaprogramer/WaxItemFrames"
+		"homepage": "https://github.com/TehloWasTaken/WaxItemFrames",
+		"sources": "https://github.com/TehloWasTaken/WaxItemFrames",
+		"issues": "https://github.com/TehloWasTaken/WaxItemFrames/issues"
 	},
 	"license": "MIT",
 	"icon": "assets/wax-item-frames/icon.png",
@@ -23,12 +25,9 @@
 		"wax-item-frames.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.16.10",
-		"minecraft": ">=1.21.5",
-		"java": ">=21",
+		"fabricloader": ">=0.19.0",
+		"minecraft": ">=26.1- <26.5-",
+		"java": ">=25",
 		"fabric-api": "*"
-	},
-	"suggests": {
-		"another-mod": "*"
 	}
 }

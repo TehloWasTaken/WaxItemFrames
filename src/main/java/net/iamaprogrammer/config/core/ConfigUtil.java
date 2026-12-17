@@ -2,67 +2,52 @@ package net.iamaprogrammer.config.core;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonParseException;
 import net.fabricmc.loader.api.FabricLoader;
 import net.iamaprogrammer.WaxItemFrames;
 
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.FileWriter;
 import java.io.IOException;
+import java.io.Reader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-public class ConfigUtil {
-    public static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    public static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir();
+public final class ConfigUtil {
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
-    public static <C extends Config> boolean save(C config) {
-        Path path = Path.of(ConfigUtil.CONFIG_PATH.toString(), config.fileName()+".json");
-        if (!Files.exists(path)) {
-            try {
-                createFileWithDirectories(path, config);
-                return true;
-            } catch (IOException e) {
-                WaxItemFrames.LOGGER.error("Could not create config.");
-            }
-        } else {
-            try {
-                createFile(path, config);
-                return true;
-            } catch (IOException e) {
-                WaxItemFrames.LOGGER.error("Could not create config.");
-            }
+    private ConfigUtil() {}
+
+    public static <C extends Config> C loadOrCreate(C defaultConfig, Class<C> type) {
+        Path path = path(defaultConfig);
+        if (Files.notExists(path)) {
+            save(defaultConfig);
+            return defaultConfig;
         }
-        return false;
+
+        try (Reader reader = Files.newBufferedReader(path)) {
+            C config = GSON.fromJson(reader, type);
+            if (config != null) {
+                return config;
+            }
+            WaxItemFrames.LOGGER.error("Config {} is empty, using the defaults.", path);
+        } catch (IOException | JsonParseException e) {
+            WaxItemFrames.LOGGER.error("Could not read config {}, using the defaults.", path, e);
+        }
+        return defaultConfig;
     }
-    public static <C extends Config> C load(Path configPath, Class<C> config) {
+
+    public static boolean save(Config config) {
+        Path path = path(config);
         try {
-            return GSON.fromJson(new FileReader(configPath.toString()), config);
-        } catch (FileNotFoundException e) {
-            return null;
+            Files.createDirectories(path.getParent());
+            Files.writeString(path, GSON.toJson(config));
+            return true;
+        } catch (IOException e) {
+            WaxItemFrames.LOGGER.error("Could not save config {}.", path, e);
+            return false;
         }
     }
 
-    public static <C extends Config> void createFileWithDirectories(Path path, C config) throws IOException {
-        Files.createDirectories(path.getParent());
-        createFile(path, config);
-    }
-    public static <C extends Config> void createFile(Path path, C config) throws IOException {
-        String data = GSON.toJson(config != null ? config : "");
-        FileWriter fooWriter = new FileWriter(path.toFile(), false); // true to append
-        fooWriter.write(data);
-        fooWriter.close();
-    }
-
-    public static <C extends Config> Path findOrCreateConfig(C defaultConfig) {
-        Path path = Path.of(ConfigUtil.CONFIG_PATH.toString(), defaultConfig.fileName()+".json");
-        if (!Files.exists(path)) {
-            try {
-                ConfigUtil.createFileWithDirectories(path, defaultConfig);
-            } catch (IOException e) {
-                WaxItemFrames.LOGGER.error("Could not create config.");
-            }
-        }
-        return path;
+    private static Path path(Config config) {
+        return FabricLoader.getInstance().getConfigDir().resolve(config.fileName() + ".json");
     }
 }
